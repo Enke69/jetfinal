@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Card } from "apple-liquid-glass-ui";
 import GradientBandBalls from "./GradientBandBalls";
+import GlassSurface from "@/components/ui/GlassSurface";
 import styles from "@/styles/sections/gradientBand.module.css";
 
 const DEFAULT_CARDS = [
@@ -51,9 +51,20 @@ export default function GradientBandSection({
             return (
               <li key={`glass-${i}`} className={styles.gridItem}>
                 <div className={styles.liquidWrap}>
-                  <Card
-                    padding="lg"
-                    interactive={!isPromo}
+                  <GlassSurface
+                    width="100%"
+                    height="100%"
+                    borderRadius={28}
+                    brightness={56}
+                    opacity={0.92}
+                    blur={11}
+                    displace={0.9}
+                    backgroundOpacity={0.08}
+                    saturation={1.2}
+                    distortionScale={-190}
+                    redOffset={-2}
+                    greenOffset={5}
+                    blueOffset={10}
                     className={
                       isPromo
                         ? `${styles.glCard} ${styles.glCardPromo}`
@@ -108,7 +119,7 @@ export default function GradientBandSection({
                         ) : null}
                       </>
                     )}
-                  </Card>
+                  </GlassSurface>
                 </div>
               </li>
             );
