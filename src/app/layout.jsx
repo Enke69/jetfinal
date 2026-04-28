@@ -1,4 +1,5 @@
 import "bootstrap/dist/css/bootstrap.min.css";
+import "@/styles/apple-liquid-glass-ui-bundle.css";
 import "./globals.css";
 import BootstrapClient from "@/components/BootstrapClient";
 

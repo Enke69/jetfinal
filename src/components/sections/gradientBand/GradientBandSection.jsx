@@ -1,0 +1,122 @@
+import Image from "next/image";
+import { Card } from "apple-liquid-glass-ui";
+import GradientBandBalls from "./GradientBandBalls";
+import styles from "@/styles/sections/gradientBand.module.css";
+
+const DEFAULT_CARDS = [
+  {
+    promoLinkHref: "#",
+  },
+  { title: "Preparation", lead: "Courses and materials" },
+  { title: "Test formats", lead: "Academic & General Training" },
+  { title: "Support", lead: "Help before test day" },
+];
+
+/**
+ * Hero-ийн доорх улаан gradient блок — overlap (top: -70px), доторх агуулга `container`-д.
+ * Шилэн хайрцаг: `apple-liquid-glass-ui` — Apple-style backdrop blur + CSS tokens.
+ * @param {object} [props]
+ * @param {string} [props.title]
+ * @param {string} [props.description]
+ * @param {{ title: string, lead?: string }[]} [props.cards] — яг 4 элемент
+ */
+export default function GradientBandSection({
+  children,
+  title = "OUR SERVICES",
+  description = "what we offer",
+  cards = DEFAULT_CARDS,
+}) {
+  const items = cards.slice(0, 4);
+  while (items.length < 4) {
+    items.push({ title: "\u00a0", lead: "" });
+  }
+
+  return (
+    <section
+      className={styles.root}
+      aria-labelledby="gradient-band-title"
+    >
+      <GradientBandBalls />
+      <div className={`container ${styles.surface}`}>
+        <header className={styles.header}>
+          <h2 id="gradient-band-title" className={styles.title}>
+            {title}
+          </h2>
+          <p className={styles.desc}>{description}</p>
+        </header>
+
+        <ul className={styles.grid}>
+          {items.map((card, i) => {
+            const isPromo = i === 0;
+            return (
+              <li key={`glass-${i}`} className={styles.gridItem}>
+                <div className={styles.liquidWrap}>
+                  <Card
+                    padding="lg"
+                    interactive={!isPromo}
+                    className={
+                      isPromo
+                        ? `${styles.glCard} ${styles.glCardPromo}`
+                        : styles.glCard
+                    }
+                  >
+                    {isPromo ? (
+                      <>
+                        <p className={styles.promoHint}>
+                          Register for your{" "}
+                          <b className={styles.promoHintBold}>IELTS exam</b>
+                        </p>
+                        <div className={styles.promoIconWrap}>
+                          <Image
+                            src="/images/cursor-icon.png"
+                            alt=""
+                            width={60}
+                            height={60}
+                            className={styles.promoIcon}
+                          />
+                        </div>
+                        <h3 className={styles.promoHead}>
+                          <span className={styles.promoHeadLine}>BOOK</span>
+                          <span className={styles.promoHeadLine}>IELTS</span>
+                        </h3>
+                        <a
+                          href={card.promoLinkHref ?? "#"}
+                          className={styles.promoLink}
+                        >
+                          <span className={styles.promoLinkLabel}>
+                            Learn more
+                          </span>
+                          <svg
+                            className={styles.promoLinkArrow}
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24"
+                            aria-hidden
+                          >
+                            <path
+                              fill="currentColor"
+                              d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                            />
+                          </svg>
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <h3 className={styles.cardTitle}>{card.title}</h3>
+                        {card.lead ? (
+                          <p className={styles.cardLead}>{card.lead}</p>
+                        ) : null}
+                      </>
+                    )}
+                  </Card>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        {children}
+      </div>
+    </section>
+  );
+}

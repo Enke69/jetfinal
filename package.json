@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "node scripts/fix-apple-glass-css.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "apple-liquid-glass-ui": "^1.0.9",
     "bootstrap": "^5.3.8",
     "framer-motion": "^12.38.0",
     "next": "16.2.4",
