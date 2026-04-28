@@ -48,6 +48,9 @@ export default function GradientBandSection({
         <ul className={styles.grid}>
           {items.map((card, i) => {
             const isPromo = i === 0;
+            const isInfoCard = i === 1;
+            const isPrepCard = i === 2;
+            const isAboutUsCard = i === 3;
             return (
               <li key={`glass-${i}`} className={styles.gridItem}>
                 <div className={styles.liquidWrap}>
@@ -89,6 +92,123 @@ export default function GradientBandSection({
                         <h3 className={styles.promoHead}>
                           <span className={styles.promoHeadLine}>BOOK</span>
                           <span className={styles.promoHeadLine}>IELTS</span>
+                        </h3>
+                        <a
+                          href={card.promoLinkHref ?? "#"}
+                          className={styles.promoLink}
+                        >
+                          <span className={styles.promoLinkLabel}>
+                            Learn more
+                          </span>
+                          <svg
+                            className={styles.promoLinkArrow}
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24"
+                            aria-hidden
+                          >
+                            <path
+                              fill="currentColor"
+                              d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                            />
+                          </svg>
+                        </a>
+                      </>
+                    ) : isInfoCard ? (
+                      <>
+                        <p className={styles.promoHint}>
+                          Learn about IELTS format and scoring
+                        </p>
+                        <div className={styles.promoIconWrap}>
+                          <Image
+                            src="/images/info.png"
+                            alt=""
+                            width={60}
+                            height={60}
+                            className={styles.promoIcon}
+                          />
+                        </div>
+                        <h3 className={styles.promoHead}>
+                          <span className={styles.promoHeadLine}>About</span>
+                          <span className={styles.promoHeadLine}>The IELTS</span>
+                        </h3>
+                        <a
+                          href={card.promoLinkHref ?? "#"}
+                          className={styles.promoLink}
+                        >
+                          <span className={styles.promoLinkLabel}>
+                            Learn more
+                          </span>
+                          <svg
+                            className={styles.promoLinkArrow}
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24"
+                            aria-hidden
+                          >
+                            <path
+                              fill="currentColor"
+                              d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                            />
+                          </svg>
+                        </a>
+                      </>
+                    ) : isPrepCard ? (
+                      <>
+                        <p className={styles.promoHint}>
+                          Courses to boost your score
+                        </p>
+                        <div className={styles.promoIconWrap}>
+                          <Image
+                            src="/images/hat.png"
+                            alt=""
+                            width={60}
+                            height={60}
+                            className={styles.promoIcon}
+                          />
+                        </div>
+                        <h3 className={styles.promoHead}>
+                          <span className={styles.promoHeadLine}>IELTS</span>
+                          <span className={styles.promoHeadLine}>PREPARATION</span>
+                        </h3>
+                        <a
+                          href={card.promoLinkHref ?? "#"}
+                          className={styles.promoLink}
+                        >
+                          <span className={styles.promoLinkLabel}>
+                            Learn more
+                          </span>
+                          <svg
+                            className={styles.promoLinkArrow}
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24"
+                            aria-hidden
+                          >
+                            <path
+                              fill="currentColor"
+                              d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                            />
+                          </svg>
+                        </a>
+                      </>
+                    ) : isAboutUsCard ? (
+                      <>
+                        <p className={styles.promoHint}>
+                          Learn about JET Institute
+                        </p>
+                        <div className={styles.promoIconWrap}>
+                          <Image
+                            src="/images/users.png"
+                            alt=""
+                            width={60}
+                            height={60}
+                            className={styles.promoIcon}
+                          />
+                        </div>
+                        <h3 className={styles.promoHead}>
+                          <span className={styles.promoHeadLine}>ABOUT</span>
+                          <span className={styles.promoHeadLine}>US</span>
                         </h3>
                         <a
                           href={card.promoLinkHref ?? "#"}
