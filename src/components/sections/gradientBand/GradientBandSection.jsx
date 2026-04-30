@@ -13,7 +13,7 @@ const DEFAULT_CARDS = [
 ];
 
 /**
- * Hero-ийн доорх улаан gradient блок — overlap (top: -70px), доторх агуулга `container`-д.
+ * Hero-ийн доорх улаан gradient блок — overlap (`margin-top: -70px`), доторх агуулга `container`-д.
  * Шилэн хайрцаг: `apple-liquid-glass-ui` — Apple-style backdrop blur + CSS tokens.
  * @param {object} [props]
  * @param {string} [props.title]
@@ -84,8 +84,8 @@ export default function GradientBandSection({
                           <Image
                             src="/images/cursor-icon.png"
                             alt=""
-                            width={60}
-                            height={60}
+                            width={50}
+                            height={50}
                             className={styles.promoIcon}
                           />
                         </div>
@@ -123,8 +123,8 @@ export default function GradientBandSection({
                           <Image
                             src="/images/info.png"
                             alt=""
-                            width={60}
-                            height={60}
+                            width={50}
+                            height={50}
                             className={styles.promoIcon}
                           />
                         </div>
@@ -162,8 +162,8 @@ export default function GradientBandSection({
                           <Image
                             src="/images/hat.png"
                             alt=""
-                            width={60}
-                            height={60}
+                            width={50}
+                            height={50}
                             className={styles.promoIcon}
                           />
                         </div>
@@ -201,8 +201,8 @@ export default function GradientBandSection({
                           <Image
                             src="/images/users.png"
                             alt=""
-                            width={60}
-                            height={60}
+                            width={50}
+                            height={50}
                             className={styles.promoIcon}
                           />
                         </div>

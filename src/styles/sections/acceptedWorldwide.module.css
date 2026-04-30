@@ -1,0 +1,317 @@
+/* Цагаан section — margin-top нь gradient .root дээр бодитой давхардана; z-index:4 */
+.outer {
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  margin: -65px 0 0;
+  padding: 120px 0;
+  background: #fff;
+  border-top-left-radius: 65px;
+  border-top-right-radius: 65px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 42rem;
+  margin-inline: auto;
+  margin-bottom: 60px;
+}
+
+.headerIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.titleCluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.badge {
+  background: var(--app-red, #ed2631);
+  color: #fff;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  margin: 0 0 17px;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.title {
+  margin: 0;
+  color: var(--app-headline, #1a2332);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.titleRule {
+  display: block;
+  width: 80%;
+  height: 1px;
+  flex-shrink: 0;
+  margin: 12px 0;
+  background: #bebebe;
+}
+
+.subtitle {
+  margin: 0;
+  color: #2a2666;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 991.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  padding: 1.35rem 1.35rem 2.5rem;
+  border-radius: 1.25rem;
+  border: 2px solid #f5f5f5;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  overflow: hidden;
+  isolation: isolate;
+  --card-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    transform 0.4s var(--card-ease),
+    box-shadow 0.4s var(--card-ease),
+    border-color 0.45s var(--card-ease);
+}
+
+/* Spotlight (reactbits.dev Spotlight Card санаа) — pointer-д дагах radial glow */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-glow) 0%,
+    transparent 52%
+  );
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(26, 35, 50, 0.08);
+  }
+
+  .card:hover::after {
+    opacity: 1;
+  }
+
+  .cardPurple:hover {
+    border-color: #7c3aed;
+  }
+
+  .cardRed:hover {
+    border-color: #e11d48;
+  }
+
+  .cardGreen:hover {
+    border-color: #16a34a;
+  }
+}
+
+.cardPurple:focus-visible {
+  border-color: #7c3aed;
+}
+
+.cardRed:focus-visible {
+  border-color: #e11d48;
+}
+
+.cardGreen:focus-visible {
+  border-color: #16a34a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition-duration: 0.01ms;
+  }
+
+  .card::after {
+    transition-duration: 0.01ms;
+  }
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--app-red, #ed2631);
+  outline-offset: 2px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.cardKicker {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 0.675rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  width: auto;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconMotion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: auto;
+  transform-origin: center center;
+}
+
+/* SVG — mask + background = hover border-тай ижил өнгө */
+.iconMask {
+  transform-origin: center;
+  flex-shrink: 0;
+  width: 70px;
+  max-width: 100%;
+  height: 50px;
+  display: block;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.iconTonePurple {
+  background-color: #7c3aed;
+}
+
+.iconToneRed {
+  background-color: #e11d48;
+}
+
+.iconToneGreen {
+  background-color: #16a34a;
+}
+
+.cardTitle {
+  margin: -14px 0 0.65rem;
+  color: #203145;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.cardDesc {
+  margin: 0;
+  color: #203145;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  flex: 1 1 auto;
+}
+
+.chevron {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.15rem;
+  width: 36px;
+  height: 36px;
+  color: #ff3b42;
+}
+
+.cardPurple {
+  --spot-glow: rgba(124, 58, 237, 0.26);
+}
+
+.cardPurple .cardKicker {
+  color: #7c3aed;
+}
+
+.cardRed {
+  --spot-glow: rgba(225, 29, 72, 0.26);
+}
+
+.cardRed .cardKicker {
+  color: #e11d48;
+}
+
+.cardGreen {
+  --spot-glow: rgba(22, 163, 74, 0.26);
+}
+
+.cardGreen .cardKicker {
+  color: #16a34a;
+}
