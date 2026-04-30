@@ -1,19 +1,18 @@
 .outer {
   position: relative;
   z-index: 4;
-  isolation: isolate;
   box-sizing: border-box;
   width: 100%;
   padding: 0 0 120px;
   background: #fff;
+  overflow: hidden;
 }
 
-.inner {
-  position: relative;
-  z-index: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+/* ─── Header ──────────────────────────────────────────────── */
+.headerWrap {
+  max-width: var(--bs-container-max-width, 1200px);
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
 .header {
@@ -22,8 +21,7 @@
   align-items: center;
   text-align: center;
   max-width: 42rem;
-  margin-inline: auto;
-  margin-bottom: 60px;
+  margin: 0 auto 60px;
 }
 
 .kicker {
@@ -50,131 +48,124 @@
   text-wrap: balance;
 }
 
+/* ─── Marquee ──────────────────────────────────────────────── */
 .marqueeWrap {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
+  gap: 0.9rem;
 }
 
-.marqueeRow {
-  display: flex;
-  align-items: stretch;
-  gap: 0.85rem;
-  width: max-content;
-  animation-duration: 32s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+/* react-fast-marquee inner track gap */
+.marqueeRow :global(.rfm-marquee),
+.marqueeRow :global(.rfm-initial-child-container) {
+  gap: 0.9rem;
 }
 
-.rowLeft {
-  animation-name: scrollLeft;
-}
-
-.rowRight {
-  animation-name: scrollRight;
-}
-
+/* ─── Card ──────────────────────────────────────────────────── */
 .testimonialCard {
-  width: 21rem;
-  min-height: 7.8rem;
-  padding: 0.85rem 1rem 1rem;
-  border: 1px solid #eaebef;
-  border-radius: 0.85rem;
+  width: 22rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  margin-right: 0.9rem;
+  border: 1px solid #eaedf2;
+  border-radius: 1rem;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(26, 35, 50, 0.03);
+  box-shadow:
+    0 1px 4px rgba(26, 35, 50, 0.05),
+    0 4px 16px rgba(26, 35, 50, 0.04);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.testimonialCard:hover {
+  box-shadow:
+    0 4px 12px rgba(26, 35, 50, 0.1),
+    0 8px 28px rgba(26, 35, 50, 0.07);
+  border-color: #d8dbe4;
+  transform: translateY(-2px);
+}
+
+/* ─── Card top row ─────────────────────────────────────────── */
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  gap: 0.5rem;
 }
 
 .person {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
 .avatar {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 2.2rem;
+  height: 2.2rem;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #d9dce5 0%, #b8bece 100%);
-  color: #1c2535;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   flex-shrink: 0;
 }
 
 .personMeta {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
 .name {
-  color: #1f2a3b;
-  font-size: 0.84rem;
+  color: #1a2332;
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .handle {
   color: #798194;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1.2;
 }
 
+/* ─── Stars ────────────────────────────────────────────────── */
+.stars {
+  display: flex;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.starFilled {
+  fill: #f59e0b;
+  color: #f59e0b;
+}
+
+.starEmpty {
+  fill: #e5e7eb;
+  color: #e5e7eb;
+}
+
+/* ─── Quote ────────────────────────────────────────────────── */
 .quote {
-  margin: 0.55rem 0 0;
-  color: #2e3647;
-  font-size: 0.92rem;
-  line-height: 1.45;
+  margin: 0;
+  color: #4b5568;
+  font-size: 0.95rem;
+  line-height: 1.6;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-@keyframes scrollLeft {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - 0.425rem));
-  }
-}
-
-@keyframes scrollRight {
-  from {
-    transform: translateX(calc(-50% - 0.425rem));
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marqueeRow {
-    animation: none;
-  }
-}
-
-@media (max-width: 767.98px) {
-  /* Жижиг дэлгэц дээр default-аар motion-ийг багасгана */
-  .marqueeRow {
-    animation-duration: 56s;
-  }
-}
-
+/* ─── Responsive ────────────────────────────────────────────── */
 @media (max-width: 575.98px) {
   .title {
     font-size: 1.65rem;
@@ -182,6 +173,12 @@
 
   .testimonialCard {
     width: 17.5rem;
-    min-height: 7.3rem;
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonialCard {
+    transition: none;
   }
 }
