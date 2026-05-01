@@ -1,0 +1,67 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 auto 40px;
+  max-width: 720px;
+}
+
+.center {
+  text-align: center;
+  align-items: center;
+}
+
+.left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--brand-red-glow);
+  color: var(--brand-red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.line {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--brand-red);
+  border-radius: 2px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.light .badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.light .title {
+  color: #fff;
+}
+
+.light .line {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.light .subtitle {
+  color: rgba(255, 255, 255, 0.8);
+}

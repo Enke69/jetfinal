@@ -1,15 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import GradientBandBalls from "./GradientBandBalls";
 import GlassSurface from "@/components/ui/GlassSurface";
 import styles from "@/styles/sections/gradientBand.module.css";
 
 const DEFAULT_CARDS = [
-  {
-    promoLinkHref: "#",
-  },
-  { title: "Preparation", lead: "Courses and materials" },
-  { title: "Test formats", lead: "Academic & General Training" },
-  { title: "Support", lead: "Help before test day" },
+  { promoLinkHref: "/book-ielts" },
+  { promoLinkHref: "/about-test" },
+  { promoLinkHref: "/preparation" },
+  { promoLinkHref: "/about" },
 ];
 
 /**
@@ -53,7 +52,7 @@ export default function GradientBandSection({
             const isAboutUsCard = i === 3;
             return (
               <li key={`glass-${i}`} className={styles.gridItem}>
-                <div className={styles.liquidWrap}>
+                <Link href={card.promoLinkHref ?? "#"} className={styles.liquidWrap}>
                   <GlassSurface
                     width="100%"
                     height="100%"
@@ -93,10 +92,7 @@ export default function GradientBandSection({
                           <span className={styles.promoHeadLine}>BOOK</span>
                           <span className={styles.promoHeadLine}>IELTS</span>
                         </h3>
-                        <a
-                          href={card.promoLinkHref ?? "#"}
-                          className={styles.promoLink}
-                        >
+                        <span className={styles.promoLink}>
                           <span className={styles.promoLinkLabel}>
                             Learn more
                           </span>
@@ -112,7 +108,7 @@ export default function GradientBandSection({
                               d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
                             />
                           </svg>
-                        </a>
+                        </span>
                       </>
                     ) : isInfoCard ? (
                       <>
@@ -132,10 +128,7 @@ export default function GradientBandSection({
                           <span className={styles.promoHeadLine}>About</span>
                           <span className={styles.promoHeadLine}>The IELTS</span>
                         </h3>
-                        <a
-                          href={card.promoLinkHref ?? "#"}
-                          className={styles.promoLink}
-                        >
+                        <span className={styles.promoLink}>
                           <span className={styles.promoLinkLabel}>
                             Learn more
                           </span>
@@ -151,7 +144,7 @@ export default function GradientBandSection({
                               d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
                             />
                           </svg>
-                        </a>
+                        </span>
                       </>
                     ) : isPrepCard ? (
                       <>
@@ -171,10 +164,7 @@ export default function GradientBandSection({
                           <span className={styles.promoHeadLine}>IELTS</span>
                           <span className={styles.promoHeadLine}>PREPARATION</span>
                         </h3>
-                        <a
-                          href={card.promoLinkHref ?? "#"}
-                          className={styles.promoLink}
-                        >
+                        <span className={styles.promoLink}>
                           <span className={styles.promoLinkLabel}>
                             Learn more
                           </span>
@@ -190,7 +180,7 @@ export default function GradientBandSection({
                               d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
                             />
                           </svg>
-                        </a>
+                        </span>
                       </>
                     ) : isAboutUsCard ? (
                       <>
@@ -210,10 +200,7 @@ export default function GradientBandSection({
                           <span className={styles.promoHeadLine}>ABOUT</span>
                           <span className={styles.promoHeadLine}>US</span>
                         </h3>
-                        <a
-                          href={card.promoLinkHref ?? "#"}
-                          className={styles.promoLink}
-                        >
+                        <span className={styles.promoLink}>
                           <span className={styles.promoLinkLabel}>
                             Learn more
                           </span>
@@ -229,7 +216,7 @@ export default function GradientBandSection({
                               d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
                             />
                           </svg>
-                        </a>
+                        </span>
                       </>
                     ) : (
                       <>
@@ -240,7 +227,7 @@ export default function GradientBandSection({
                       </>
                     )}
                   </GlassSurface>
-                </div>
+                </Link>
               </li>
             );
           })}

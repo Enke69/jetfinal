@@ -1,0 +1,309 @@
+.root {
+  position: sticky;
+  top: 36px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid transparent;
+  overflow: visible;
+  transition: border-color 0.55s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.root.home {
+  position: fixed;
+  top: 36px;
+  left: 0;
+  right: 0;
+}
+
+.root.transparent {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.root.scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.root.scrolled .logo {
+  height: 44px;
+}
+
+.root.scrolled .inner {
+  padding-bottom: 0;
+}
+
+.root.scrolled .link,
+.root.scrolled .linkActive {
+  font-size: 11px;
+  padding: 4px 9px;
+}
+
+.root.scrolled .ctaInner {
+  font-size: 11px;
+  padding: 6px 14px;
+}
+
+.inner {
+  display: grid;
+  align-items: center;
+  column-gap: 0.9rem;
+  row-gap: 0.35rem;
+  grid-template-areas: "logo nav reg hbg";
+  grid-template-columns: auto 1fr auto auto;
+  padding-top: 0;
+  padding-bottom: 0.35rem;
+  overflow: visible;
+}
+
+.brand {
+  grid-area: logo;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  overflow: visible;
+}
+
+.brand a {
+  display: block;
+  line-height: 0;
+}
+
+.bcLogo {
+  display: block;
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo {
+  display: block;
+  height: 120px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.desktopNav {
+  grid-area: nav;
+  justify-self: center;
+  align-self: center;
+  min-width: 0;
+  padding: 0 0.5rem;
+}
+
+.linkList {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2rem 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  display: inline-block;
+  padding: 5px 12px;
+  color: var(--brand-red);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1), padding 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link:hover {
+  opacity: 0.78;
+  color: var(--brand-red);
+}
+
+.linkActive {
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.linkActive:hover {
+  opacity: 0.92;
+  color: #fff;
+}
+
+/* Animated gradient register button — matches HeroHeader */
+.actions {
+  grid-area: reg;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.ctaInner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #8f0016 0%, #ed2631 40%, #ff4a5b 70%, #a8001a 100%);
+  background-size: 280% 280%;
+  background-position: 0% 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 18px rgba(237, 38, 49, 0.28);
+  transition: font-size 0.55s cubic-bezier(0.4, 0, 0.2, 1), padding 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: navRegisterGradient 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+@keyframes navRegisterGradient {
+  0% { background-position: 0% 45%; filter: saturate(1.02) brightness(0.98); }
+  100% { background-position: 100% 55%; filter: saturate(1.22) brightness(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaInner { animation: none; }
+}
+
+/* Hamburger */
+.hamburger {
+  grid-area: hbg;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  margin: 0 auto;
+}
+
+.hamburgerOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburgerOpen span:nth-child(2) { opacity: 0; }
+.hamburgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mobileNav {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 25, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 96px 24px 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 30;
+}
+
+.mobileNavOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.mobileLink {
+  display: block;
+  padding: 16px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobileLink:last-child { border-bottom: none; }
+
+.mobileLinkActive {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.mobileCta {
+  margin-top: 16px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  align-self: stretch;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-areas: "logo . reg hbg";
+    grid-template-columns: auto 1fr auto auto;
+  }
+  .desktopNav { display: none; }
+  .hamburger { display: inline-flex; }
+  .bcLogo {
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand { gap: 8px; }
+  .bcLogo { height: 28px; }
+}
+
+@media (max-width: 768px) {
+  .logo { height: 90px; }
+}
+
+@media (max-width: 480px) {
+  .logo { height: 72px; }
+  .mobileNav {
+    padding: 80px 16px 24px;
+  }
+  .mobileCta {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+}
