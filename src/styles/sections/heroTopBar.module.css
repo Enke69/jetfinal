@@ -1,17 +1,21 @@
 .outer {
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--hero-topbar-h, 46px);
-  background: #585858;
-  border-bottom: 1px solid #4a4a4a;
-  padding-block: 0.45rem;
-  padding-inline: 0;
+  /* hero --hero-topbar-h-тай ижил — header `top` болон доод ирмэг таарч gap үгүй */
+  min-height: var(--hero-topbar-h, 48px);
+  height: auto;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #eceff3;
+  padding: 5px 0;
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.12),
-    0 3px 10px rgba(0, 0, 0, 0.08);
+    0 1px 2px rgba(26, 35, 50, 0.05),
+    0 3px 10px rgba(26, 35, 50, 0.04);
 }
 
 .inner {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -26,7 +30,7 @@
   align-items: center;
   gap: 0.35rem 1.15rem;
   min-width: 0;
-  color: rgba(255, 255, 255, 0.92);
+  color: #585858;
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.35;
@@ -43,14 +47,14 @@
 }
 
 .item:hover {
-  color: #fff;
+  color: var(--app-red, #ed2631);
 }
 
 .icon {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(88, 88, 88, 0.65);
 }
 
 .hours {
@@ -91,14 +95,14 @@
 }
 
 .langBtn {
-  color: rgba(255, 255, 255, 0.88);
+  color: #585858;
   background-color: transparent;
 }
 
 @media (hover: hover) {
   .langBtn:hover {
-    color: #fff;
-    background-color: rgba(255, 255, 255, 0.12);
+    color: #3d3d3d;
+    background-color: rgba(88, 88, 88, 0.08);
   }
 }
 
@@ -110,7 +114,7 @@
 .langSep {
   font-size: 10px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(88, 88, 88, 0.45);
   user-select: none;
   padding: 0 0.05rem;
 }

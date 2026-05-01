@@ -18,7 +18,7 @@
 }
 
 .rootBelowTopbar {
-  top: var(--hero-topbar-h, 46px);
+  top: var(--hero-topbar-h, 48px);
 }
 
 .inner {
