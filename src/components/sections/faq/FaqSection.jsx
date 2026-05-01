@@ -1,6 +1,13 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import {
+  blockReveal,
+  itemReveal,
+  scrollMotionProps,
+  staggerWrap,
+} from "@/lib/scrollRevealMotion";
 import styles from "@/styles/sections/faq.module.css";
 
 const DEFAULT_ITEMS = [
@@ -64,6 +71,8 @@ export default function FaqSection({
 }) {
   const titleId = "faq-section-title";
   const [openIndex, setOpenIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
+  const scroll = scrollMotionProps(reducedMotion);
 
   const toggle = (idx) => {
     setOpenIndex((prev) => (prev === idx ? -1 : idx));
@@ -72,7 +81,11 @@ export default function FaqSection({
   return (
     <section className={styles.outer} aria-labelledby={titleId}>
       <div className={`container ${styles.inner}`}>
-        <header className={styles.header}>
+        <motion.header
+          className={styles.header}
+          variants={blockReveal}
+          {...scroll}
+        >
           <div className={styles.headerIntro}>
             <p className={styles.kicker}>{kicker}</p>
             <div className={styles.titleCluster}>
@@ -81,17 +94,22 @@ export default function FaqSection({
               </h2>
             </div>
           </div>
-        </header>
+        </motion.header>
         {items.length ? (
-          <div className={styles.faqList}>
+          <motion.div
+            className={styles.faqList}
+            variants={staggerWrap}
+            {...scroll}
+          >
             {items.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `faq-panel-${idx}`;
               const btnId = `faq-trigger-${idx}`;
               return (
-                <div
+                <motion.div
                   key={item.question}
                   className={styles.faqItem}
+                  variants={itemReveal}
                   data-open={isOpen ? true : undefined}
                 >
                   <button
@@ -119,10 +137,10 @@ export default function FaqSection({
                   >
                     <div className={styles.answerInner}>{item.answer}</div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         ) : null}
         {children}
       </div>

@@ -1,3 +1,13 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  blockReveal,
+  itemReveal,
+  scrollMotionProps,
+  scrollViewportTight,
+  staggerWrap,
+} from "@/lib/scrollRevealMotion";
 import styles from "@/styles/sections/acceptedWorldwide.module.css";
 import AcceptedWorldwideCard from "./AcceptedWorldwideCard";
 
@@ -48,11 +58,17 @@ export default function AcceptedWorldwideSection({
   cards = DEFAULT_CARDS,
 }) {
   const titleId = "accepted-worldwide-title";
+  const reducedMotion = useReducedMotion();
+  const scroll = scrollMotionProps(reducedMotion, scrollViewportTight);
 
   return (
     <section className={styles.outer} aria-labelledby={titleId}>
       <div className={`container ${styles.inner}`}>
-        <header className={styles.header}>
+        <motion.header
+          className={styles.header}
+          variants={blockReveal}
+          {...scroll}
+        >
           <div className={styles.headerIntro}>
             <p className={styles.badge}>{badge}</p>
             <div className={styles.titleCluster}>
@@ -63,9 +79,9 @@ export default function AcceptedWorldwideSection({
             </div>
           </div>
           <p className={styles.subtitle}>{subtitle}</p>
-        </header>
+        </motion.header>
 
-        <ul className={styles.grid}>
+        <motion.ul className={styles.grid} variants={staggerWrap} {...scroll}>
           {cards.map((card, i) => {
             const variantClass =
               card.variant === "red"
@@ -74,16 +90,16 @@ export default function AcceptedWorldwideSection({
                   ? styles.cardGreen
                   : styles.cardPurple;
             return (
-              <li key={i}>
+              <motion.li key={i} variants={itemReveal}>
                 <AcceptedWorldwideCard
                   href={card.href ?? "#"}
                   variantClass={variantClass}
                   card={card}
                 />
-              </li>
+              </motion.li>
             );
           })}
-        </ul>
+        </motion.ul>
       </div>
     </section>
   );

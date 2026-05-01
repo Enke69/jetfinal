@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import styles from "@/styles/sections/hero.module.css";
 import HeroHeader from "./HeroHeader";
 import HeroPatternBackdrop from "./HeroPatternBackdrop";
+import HeroTopBar from "./HeroTopBar";
 
 const variantByKey = {
   default: styles.variantDefault,
@@ -62,11 +63,21 @@ const imageVariants = {
  * @param {{ label: string, href: string }} [props.primaryCta]
  * @param {{ label: string, href: string }} [props.secondaryCta]
  * @param {"default"|"primary"|"dark"} [props.variant]
- * @param {object} [props.header] - logoSrc, logoAlt, menus, register, activeMenuLabel
+ * @param {object} [props.header] - logoSrc, logoAlt, partnerLogoSrc, partnerLogoAlt, menus, register, activeMenuLabel
+ * @param {object} [props.topBar] - phoneDisplay, phoneTel, email, hours
  */
+const defaultTopBar = {
+  phoneDisplay: "(+976) 7711 8899",
+  phoneTel: "+97677118899",
+  email: "ielts@jet-english.mn",
+  hours: "Даваа–Баасан, 08:40 – 17:40",
+};
+
 const defaultHeader = {
   logoSrc: "/images/logo.svg",
   logoAlt: "IELTS Test Center",
+  partnerLogoSrc: "/images/britshlogo.png",
+  partnerLogoAlt: "British Council IELTS",
   register: { href: "#", label: "Register now" },
   activeMenuLabel: "Home",
   menus: [
@@ -86,17 +97,21 @@ export default function HeroSection({
   secondaryCta,
   variant = "default",
   header: headerFromData,
+  topBar: topBarFromData,
 }) {
   const prefersReducedMotion = useReducedMotion();
   const variantClass = variantByKey[variant] ?? variantByKey.default;
   const rootClass = `${styles.root} ${variantClass}`.trim();
   const header = { ...defaultHeader, ...(headerFromData ?? {}) };
+  const topBar = { ...defaultTopBar, ...(topBarFromData ?? {}) };
   const {
     activeMenuLabel,
     menus,
     register,
     logoSrc,
     logoAlt,
+    partnerLogoSrc,
+    partnerLogoAlt,
   } = header;
 
   return (
@@ -106,10 +121,21 @@ export default function HeroSection({
       aria-labelledby="hero-title"
     >
       <HeroPatternBackdrop />
+      <div className={styles.heroTopBarSlot}>
+        <HeroTopBar
+          phoneDisplay={topBar.phoneDisplay}
+          phoneTel={topBar.phoneTel}
+          email={topBar.email}
+          hours={topBar.hours}
+        />
+      </div>
       <div className={styles.content}>
         <HeroHeader
+          belowTopBar
           logoSrc={logoSrc}
           logoAlt={logoAlt}
+          partnerLogoSrc={partnerLogoSrc}
+          partnerLogoAlt={partnerLogoAlt}
           menus={menus}
           register={register}
           activeMenuLabel={activeMenuLabel}

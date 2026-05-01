@@ -52,7 +52,17 @@
 .marqueeWrap {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0;
+}
+
+/*
+ * .rfm-marquee-container дээр сангаас overflow-x: hidden ирдэг; CSS дүрмээр
+ * overflow-y: visible нь auto болж босоо чиглэлд сүүдэр/hover-ийг тасална.
+ * padding-block нэмж зурагдахыг padding-box дотор үлдээнэ.
+ */
+.marqueeRow {
+  box-sizing: border-box;
+  padding-block: 14px;
 }
 
 /* react-fast-marquee inner track gap */
@@ -64,14 +74,14 @@
 /* ─── Card ──────────────────────────────────────────────────── */
 .testimonialCard {
   width: 22rem;
-  padding: 1.1rem 1.2rem 1.2rem;
+  padding: 15px 25px;
   margin-right: 0.9rem;
   border: 1px solid #eaedf2;
   border-radius: 1rem;
   background: #fff;
   box-shadow:
-    0 1px 4px rgba(26, 35, 50, 0.05),
-    0 4px 16px rgba(26, 35, 50, 0.04);
+    0 1px 2px rgba(26, 35, 50, 0.04),
+    0 2px 8px rgba(26, 35, 50, 0.03);
   transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
   cursor: default;
   flex-shrink: 0;
@@ -79,19 +89,10 @@
 
 .testimonialCard:hover {
   box-shadow:
-    0 4px 12px rgba(26, 35, 50, 0.1),
-    0 8px 28px rgba(26, 35, 50, 0.07);
+    0 2px 8px rgba(26, 35, 50, 0.06),
+    0 4px 14px rgba(26, 35, 50, 0.045);
   border-color: #d8dbe4;
   transform: translateY(-2px);
-}
-
-/* ─── Card top row ─────────────────────────────────────────── */
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-  gap: 0.5rem;
 }
 
 .person {
@@ -99,6 +100,7 @@
   align-items: center;
   gap: 0.55rem;
   min-width: 0;
+  margin-bottom: 0.75rem;
 }
 
 .avatar {
@@ -122,46 +124,23 @@
 
 .name {
   color: #1a2332;
-  font-size: 0.92rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.handle {
-  color: #798194;
-  font-size: 0.78rem;
-  line-height: 1.2;
-}
-
-/* ─── Stars ────────────────────────────────────────────────── */
-.stars {
-  display: flex;
-  gap: 1px;
-  flex-shrink: 0;
-}
-
-.starFilled {
-  fill: #f59e0b;
-  color: #f59e0b;
-}
-
-.starEmpty {
-  fill: #e5e7eb;
-  color: #e5e7eb;
 }
 
 /* ─── Quote ────────────────────────────────────────────────── */
 .quote {
-  margin: 0;
   color: #4b5568;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  display: -webkit-box;
   overflow: hidden;
 }
 
@@ -173,7 +152,7 @@
 
   .testimonialCard {
     width: 17.5rem;
-    padding: 0.9rem 1rem;
+    padding: 15px 25px;
   }
 }
 

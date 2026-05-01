@@ -125,7 +125,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1rem 1rem 1.1rem;
+  padding: 1.2rem;
   border: none;
   font: inherit;
   text-align: left;
@@ -223,9 +223,9 @@
 }
 
 .answerInner {
-  overflow: hidden;
   min-height: 0;
-  padding: 0 1rem;
+  padding: 0 1.3rem;
+  overflow: hidden;
 }
 
 .faqItem[data-open] .answerInner {
@@ -236,7 +236,7 @@
 .answerText {
   margin: 0;
   color: #555a63;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.6;
   font-weight: 400;
 }
@@ -269,7 +269,7 @@
 
 @media (max-width: 575.98px) {
   .faqSummary {
-    padding: 0.95rem 0.9rem;
+    padding: 1rem;
   }
 
   .question {

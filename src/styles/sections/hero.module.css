@@ -1,4 +1,5 @@
 .root {
+  --hero-topbar-h: 46px;
   position: relative;
   z-index: 2;
   width: 100%;
@@ -124,6 +125,14 @@
   }
 }
 
+.heroTopBarSlot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+
 .content {
   position: relative;
   z-index: 2;
@@ -133,8 +142,10 @@
   align-items: stretch;
   min-height: 0;
   width: 100%;
-  /* Лого 160px header-ийн дагуу агуулгын дээд зай */
-  padding-top: calc(1.25rem + 160px + env(safe-area-inset-top, 0px));
+  /* Topbar + лого 160px + header */
+  padding-top: calc(
+    1.25rem + 160px + var(--hero-topbar-h) + env(safe-area-inset-top, 0px)
+  );
 }
 
 .heroImageWrap {

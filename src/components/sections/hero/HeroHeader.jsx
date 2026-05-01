@@ -51,16 +51,22 @@ const actionVariants = {
  * @param {object} props
  * @param {string} [props.logoSrc]
  * @param {string} [props.logoAlt]
+ * @param {string} [props.partnerLogoSrc] — JET лого хажууд (жишээ нь British Council)
+ * @param {string} [props.partnerLogoAlt]
  * @param {Array<{ label: string, href: string, active?: boolean }>} [props.menus]
  * @param {string} [props.activeMenuLabel] - active эсэхийг label-аар override (optional)
  * @param {{ href: string, label: string }} [props.register]
+ * @param {boolean} [props.belowTopBar] — topbar-ын доор header байрлуулах
  */
 export default function HeroHeader({
   logoSrc = "/images/logo.svg",
   logoAlt = "Logo",
+  partnerLogoSrc = "/images/britshlogo.png",
+  partnerLogoAlt = "British Council IELTS",
   menus = defaultMenus,
   activeMenuLabel,
   register = { href: "#", label: "Register now" },
+  belowTopBar = false,
 }) {
   const list = menus && menus.length > 0 ? menus : defaultMenus;
   const prefersReducedMotion = useReducedMotion();
@@ -86,7 +92,9 @@ export default function HeroHeader({
   }, [logoDropControls, prefersReducedMotion]);
 
   return (
-    <header className={styles.root}>
+    <header
+      className={`${styles.root} ${belowTopBar ? styles.rootBelowTopbar : ""}`.trim()}
+    >
       <div className="container">
         <div className={styles.inner}>
           <motion.div
@@ -95,17 +103,30 @@ export default function HeroHeader({
             initial={{ y: 0, opacity: 0 }}
             animate={logoDropControls}
           >
-            <Link href="/" className="d-inline-block">
-              <Image
-                className={styles.logo}
-                src={logoSrc}
-                alt={logoAlt}
-                width={80}
-                height={160}
-                priority
-                sizes="80px"
-              />
-            </Link>
+            <div className={styles.brandLogos}>
+              <Link href="/" className="d-inline-block">
+                <Image
+                  className={styles.logo}
+                  src={logoSrc}
+                  alt={logoAlt}
+                  width={80}
+                  height={160}
+                  priority
+                  sizes="80px"
+                />
+              </Link>
+              {partnerLogoSrc ? (
+                <Image
+                  className={styles.partnerLogo}
+                  src={partnerLogoSrc}
+                  alt={partnerLogoAlt}
+                  width={168}
+                  height={56}
+                  priority
+                  sizes="(max-width: 767px) 120px, 168px"
+                />
+              ) : null}
+            </div>
           </motion.div>
           <nav
             className={styles.nav}
@@ -126,7 +147,6 @@ export default function HeroHeader({
                     key={`${item.label}-${item.href}`}
                     variants={navItemVariants}
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    whileHover={prefersReducedMotion ? undefined : { y: -1 }}
                   >
                     <Link
                       className={isActive ? styles.navLinkActive : styles.navLink}
@@ -146,8 +166,6 @@ export default function HeroHeader({
             animate={prefersReducedMotion ? false : "show"}
             variants={actionVariants}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
           >
             <HeroRegisterButton
               href={register.href}

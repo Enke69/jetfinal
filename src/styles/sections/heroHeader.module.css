@@ -17,6 +17,10 @@
   -webkit-backdrop-filter: none;
 }
 
+.rootBelowTopbar {
+  top: var(--hero-topbar-h, 46px);
+}
+
 .inner {
   display: grid;
   align-items: center;
@@ -36,6 +40,13 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
+}
+
+.brandLogos {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .brand a {
@@ -82,16 +93,17 @@
   text-transform: uppercase;
   white-space: nowrap;
   padding: 0.5rem 0.85rem;
-  border-radius: 0;
+  border-radius: 9999px;
   line-height: 1.2;
   text-decoration: none !important;
   text-decoration-line: none;
   -webkit-tap-highlight-color: transparent;
   box-shadow: none;
   border: none;
-  background: none;
   background-color: transparent;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .navLink:hover,
@@ -102,8 +114,11 @@
   text-decoration: none !important;
 }
 
-.navLink:hover {
-  opacity: 0.88;
+@media (hover: hover) {
+  .navLink:hover {
+    color: #c41d28;
+    background-color: rgba(237, 38, 49, 0.08);
+  }
 }
 
 /* Идэвхтай: backgroundгүй, зөвхөн bold + тод улаан */
@@ -131,7 +146,12 @@
   color: #fff;
   background: var(--app-red, #ed2631);
   background-color: var(--app-red, #ed2631);
-  opacity: 0.92;
+}
+
+@media (hover: hover) {
+  .navLinkActive:hover {
+    filter: brightness(1.05);
+  }
 }
 
 .actions {
@@ -179,9 +199,18 @@
   color: #fff;
   transform: scale(1.5);
   transform-origin: center;
-  transition: none;
+  transition:
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
   box-shadow: 0 4px 18px rgba(237, 38, 49, 0.28);
   animation: heroRegisterGradientSwap 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+@media (hover: hover) {
+  .register:hover .registerInner {
+    transform: scale(1.5) translateY(-1px);
+    box-shadow: 0 6px 22px rgba(237, 38, 49, 0.34);
+  }
 }
 
 .register:focus-visible {
@@ -213,6 +242,12 @@
 @media (prefers-reduced-motion: reduce) {
   .registerInner {
     animation: none;
+    transition: none;
+  }
+
+  .register:hover .registerInner {
+    transform: scale(1.5);
+    box-shadow: 0 4px 18px rgba(237, 38, 49, 0.28);
   }
 }
 
@@ -223,6 +258,15 @@
   max-width: none;
   object-fit: contain;
   filter: none;
+}
+
+.partnerLogo {
+  display: block;
+  height: auto;
+  width: auto;
+  max-height: 52px;
+  max-width: min(168px, 34vw);
+  object-fit: contain;
 }
 
 @media (min-width: 992px) {
@@ -244,6 +288,11 @@
       "logo . reg"
       "nav nav nav";
     grid-template-columns: 1fr auto 1fr;
+  }
+
+  .partnerLogo {
+    max-height: 40px;
+    max-width: min(140px, 42vw);
   }
 
   .nav {

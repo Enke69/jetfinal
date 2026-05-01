@@ -4,163 +4,144 @@ import { useEffect, useRef } from "react";
 import styles from "@/styles/sections/gradientBand.module.css";
 
 const DEFAULT_BALL_SRC = "/images/ball_1.svg";
-const DEFAULT_ORIGIN_A = { x: 0.22, y: 0.35 };
-const DEFAULT_ORIGIN_B = { x: 0.82, y: 0.62 };
 
-const SPEED = 0.045;   // px/ms хурд
-const SPIN  = 0.012;   // deg/ms эргэлт
+/* Эхлэх байрлал (wrap-ийн хэмжээний %-иар) */
+const OX_A = 0.22, OY_A = 0.35;
+const OX_B = 0.82, OY_B = 0.62;
 
-function makeBody(ox, oy, vx, vy, spin) {
-  return { x: ox, y: oy, vx, vy, angle: 0, spin };
-}
+const SPEED = 0.045; /* px/ms */
+const SPIN  = 0.012; /* deg/ms */
 
-function initBodies(w, h) {
-  return [
-    makeBody(w * DEFAULT_ORIGIN_A.x, h * DEFAULT_ORIGIN_A.y,  SPEED, SPEED * 0.7,  SPIN),
-    makeBody(w * DEFAULT_ORIGIN_B.x, h * DEFAULT_ORIGIN_B.y, -SPEED, -SPEED * 0.8, -SPIN * 0.9),
-  ];
-}
-
-function clamp(v, r, max) {
-  if (v - r < 0)   { return [r,       Math.abs]; }
-  if (v + r > max) { return [max - r, Math.abs]; }
-  return [v, null];
+function makeBody(x, y, vx, vy, spin) {
+  /* dx/dy нь эхлэх origin-оос хөдөлгөөний offset — transform-д ашиглана */
+  return { x, y, dx: 0, dy: 0, vx, vy, angle: 0, spin };
 }
 
 function stepBody(body, dt, w, h, r) {
-  body.x += body.vx * dt;
-  body.y += body.vy * dt;
+  body.dx += body.vx * dt;
+  body.dy += body.vy * dt;
   body.angle += body.spin * dt;
 
-  const [nx, flipX] = clamp(body.x, r, w);
-  if (flipX) body.vx = flipX(body.vx);
-  body.x = nx;
+  /* Хана тусгал — dx/dy-г origin-тай нэмж бодно */
+  const ax = body.x + body.dx;
+  const ay = body.y + body.dy;
 
-  const [ny, flipY] = clamp(body.y, r, h);
-  if (flipY) body.vy = flipY(body.vy);
-  body.y = ny;
+  if (ax - r < 0)   { body.dx = r - body.x;       body.vx =  Math.abs(body.vx); }
+  if (ax + r > w)   { body.dx = w - r - body.x;   body.vx = -Math.abs(body.vx); }
+  if (ay - r < 0)   { body.dy = r - body.y;        body.vy =  Math.abs(body.vy); }
+  if (ay + r > h)   { body.dy = h - r - body.y;    body.vy = -Math.abs(body.vy); }
 }
 
-/**
- * OUR SERVICES gradient блокын ард хоёр бөмбөг — JS physics.
- */
 export default function GradientBandBalls({ ballSrc = DEFAULT_BALL_SRC }) {
-  const wrapRef  = useRef(null);
-  const refA     = useRef(null);
-  const refB     = useRef(null);
-  const rafRef   = useRef(null);
-  const stateRef = useRef(null);   // { bodies, w, h, r, lastTs, scrolling, scrollTimer }
+  const wrapRef = useRef(null);
+  const refA    = useRef(null);
+  const refB    = useRef(null);
+  const rafRef  = useRef(null);
+  const sRef    = useRef(null); /* { bodies, w, h, r, lastTs, scrolling, scrollTimer } */
 
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return;
 
-    // --- Хэмжээ ---
-    function getSize() {
+    /* ── Init (getBoundingClientRect нэг л удаа ашиглана) ─────── */
+    function init() {
       const rect = wrap.getBoundingClientRect();
-      return { w: rect.width, h: rect.height };
-    }
-
-    function initState() {
-      const { w, h } = getSize();
+      const w = rect.width, h = rect.height;
       const r = Math.min(w, h) * 0.22;
-      stateRef.current = {
-        bodies: initBodies(w, h),
-        w, h, r,
-        lastTs: null,
-        scrolling: false,
-        scrollTimer: null,
-      };
-    }
+      const bodies = [
+        makeBody(w * OX_A, h * OY_A,  SPEED,         SPEED * 0.7,   SPIN),
+        makeBody(w * OX_B, h * OY_B, -SPEED,        -SPEED * 0.8,  -SPIN * 0.9),
+      ];
+      sRef.current = { bodies, w, h, r, lastTs: null, scrolling: false, scrollTimer: null };
 
-    function applyTransforms() {
-      const s = stateRef.current;
-      if (!s) return;
-      const [a, b] = s.bodies;
+      /* Origin байрлалыг нэг удаа CSS left/top-оор тогтооно — tick-т хүрэхгүй */
       if (refA.current) {
-        refA.current.style.left  = `${a.x}px`;
-        refA.current.style.top   = `${a.y}px`;
-        refA.current.style.transform = `translate(-50%,-50%) rotate(${a.angle}deg)`;
+        refA.current.style.left = `${w * OX_A}px`;
+        refA.current.style.top  = `${h * OY_A}px`;
       }
       if (refB.current) {
-        refB.current.style.left  = `${b.x}px`;
-        refB.current.style.top   = `${b.y}px`;
-        refB.current.style.transform = `translate(-50%,-50%) rotate(${b.angle}deg)`;
+        refB.current.style.left = `${w * OX_B}px`;
+        refB.current.style.top  = `${h * OY_B}px`;
       }
     }
 
+    /* ── Зөвхөн transform — layout trigger байхгүй ───────────── */
+    function applyTransforms() {
+      const [a, b] = sRef.current.bodies;
+      if (refA.current)
+        refA.current.style.transform = `translate3d(${a.dx}px,${a.dy}px,0) rotate(${a.angle | 0}deg)`;
+      if (refB.current)
+        refB.current.style.transform = `translate3d(${b.dx}px,${b.dy}px,0) rotate(${b.angle | 0}deg)`;
+    }
+
+    /* ── Animation loop — getBoundingClientRect дуудахгүй ──────── */
     function tick(ts) {
-      const s = stateRef.current;
+      const s = sRef.current;
       if (!s) { rafRef.current = requestAnimationFrame(tick); return; }
 
-      const { w, h } = getSize();
-      if (w < 40 || h < 40) { rafRef.current = requestAnimationFrame(tick); return; }
-
-      // Хэмжээ өөрчлөгдсөн бол sync
-      if (Math.abs(w - s.w) > 2 || Math.abs(h - s.h) > 2) {
-        s.w = w; s.h = h;
-        s.r = Math.min(w, h) * 0.22;
-      }
-
       if (s.lastTs === null) { s.lastTs = ts; rafRef.current = requestAnimationFrame(tick); return; }
+
       const rawDt = ts - s.lastTs;
       s.lastTs = ts;
 
-      // Scroll идэвхтэй үед fps-ийг 20 болгох
-      const dt = s.scrolling ? Math.min(rawDt, 50) : Math.min(rawDt, 16.7);
-      if (s.scrolling && rawDt < 50) { rafRef.current = requestAnimationFrame(tick); return; }
+      if (s.scrolling) {
+        /* Scroll идэвхтэй үед frame-ийг алгасана — зөвхөн loop амьд байлгана */
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
 
-      for (const body of s.bodies) stepBody(body, dt, s.w, s.h, s.r);
+      const dt = Math.min(rawDt, 32); /* cap — tab ауж ирвэл leap хийхгүй */
+      for (const b of s.bodies) stepBody(b, dt, s.w, s.h, s.r);
       applyTransforms();
 
       rafRef.current = requestAnimationFrame(tick);
     }
 
-    function startLoop() {
-      if (rafRef.current) return;
-      rafRef.current = requestAnimationFrame(tick);
-    }
+    function startLoop() { if (!rafRef.current) rafRef.current = requestAnimationFrame(tick); }
+    function stopLoop()  { if (rafRef.current) { cancelAnimationFrame(rafRef.current); rafRef.current = null; } }
 
-    function stopLoop() {
-      if (rafRef.current) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
-    }
-
-    // --- Scroll throttle ---
-    function markScrolling() {
-      const s = stateRef.current;
+    /* Scroll эхлэхэд loop-ийг зогсоохгүй, зөвхөн s.scrolling = true болгоно */
+    function onScroll() {
+      const s = sRef.current;
       if (!s) return;
       s.scrolling = true;
       clearTimeout(s.scrollTimer);
-      s.scrollTimer = setTimeout(() => { if (stateRef.current) stateRef.current.scrolling = false; }, 150);
+      s.scrollTimer = setTimeout(() => { if (sRef.current) sRef.current.scrolling = false; }, 200);
     }
 
-    // --- IntersectionObserver: зөвхөн viewport-д байхад animate ---
+    /* IntersectionObserver — viewport-д орсон үед л animate */
     const io = new IntersectionObserver(
-      ([entry]) => { entry.isIntersecting ? startLoop() : stopLoop(); },
+      ([e]) => { e.isIntersecting ? startLoop() : stopLoop(); },
       { threshold: 0 }
     );
     io.observe(wrap);
 
-    // --- ResizeObserver ---
-    const ro = new ResizeObserver(() => {
-      const s = stateRef.current;
+    /* ResizeObserver — size cache шинэчлэх, getBoundingClientRect ашиглана (tick-д биш) */
+    const ro = new ResizeObserver((entries) => {
+      const s = sRef.current;
       if (!s) return;
-      const { w, h } = getSize();
+      const e = entries[0];
+      const w = e.contentRect.width;
+      const h = e.contentRect.height;
+      if (w < 40 || h < 40) return;
       s.w = w; s.h = h;
       s.r = Math.min(w, h) * 0.22;
+      /* Origin байрлалыг бас шинэчлэх */
+      if (refA.current) { refA.current.style.left = `${w * OX_A}px`; refA.current.style.top = `${h * OY_A}px`; }
+      if (refB.current) { refB.current.style.left = `${w * OX_B}px`; refB.current.style.top = `${h * OY_B}px`; }
     });
     ro.observe(wrap);
 
-    window.addEventListener("scroll", markScrolling, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    initState();
+    init();
 
     return () => {
       stopLoop();
       io.disconnect();
       ro.disconnect();
-      window.removeEventListener("scroll", markScrolling);
-      if (stateRef.current?.scrollTimer) clearTimeout(stateRef.current.scrollTimer);
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(sRef.current?.scrollTimer);
     };
   }, []);
 

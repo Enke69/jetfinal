@@ -1,22 +1,47 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  blockReveal,
+  itemReveal,
+  scrollMotionProps,
+  staggerWrap,
+} from "@/lib/scrollRevealMotion";
 import styles from "@/styles/sections/footer.module.css";
 
 const resourceLinks = ["Book IELTS", "About the Test", "Preparation", "Complaints"];
 const companyLinks = ["About Us", "Contact", "FAQ"];
 
+const SHORT_ABOUT =
+  "Mongolia's official IELTS test centre. Trusted since 1995.";
+
 export default function FooterSection() {
+  const year = new Date().getFullYear();
+  const reducedMotion = useReducedMotion();
+  const scroll = scrollMotionProps(reducedMotion);
+
   return (
     <footer className={styles.outer}>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.columns}>
-          <div className={styles.brandCol}>
-            <h3 className={styles.brand}>JET Institute</h3>
-            <p className={styles.brandText}>
-              Mongolia&apos;s official IELTS test centre. Trusted since 1995.
-            </p>
-          </div>
+        <motion.div
+          className={styles.columns}
+          variants={staggerWrap}
+          {...scroll}
+        >
+          <motion.div className={styles.brandCol} variants={itemReveal}>
+            <Image
+              src="/images/hevtee_logo.svg"
+              alt="Хөвөөтэй"
+              width={196}
+              height={61}
+              className={styles.brandLogo}
+            />
+            <p className={styles.shortAbout}>{SHORT_ABOUT}</p>
+          </motion.div>
 
-          <div className={styles.linkCol}>
+          <motion.div className={styles.linkCol} variants={itemReveal}>
             <h4 className={styles.colTitle}>Resources</h4>
             <ul className={styles.linkList}>
               {resourceLinks.map((label) => (
@@ -27,9 +52,9 @@ export default function FooterSection() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div className={styles.linkCol}>
+          <motion.div className={styles.linkCol} variants={itemReveal}>
             <h4 className={styles.colTitle}>Company</h4>
             <ul className={styles.linkList}>
               {companyLinks.map((label) => (
@@ -40,9 +65,9 @@ export default function FooterSection() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div className={styles.contactCol}>
+          <motion.div className={styles.contactCol} variants={itemReveal}>
             <h4 className={styles.colTitle}>Contact</h4>
             <ul className={styles.contactList}>
               <li>
@@ -62,14 +87,18 @@ export default function FooterSection() {
                 </span>
               </li>
             </ul>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div className={styles.bottom}>
+        <motion.div
+          className={styles.bottom}
+          variants={blockReveal}
+          {...scroll}
+        >
           <p className={styles.copyright}>
-            © 2026 JET Institute. All rights reserved.
+            © 1995 - {year} JET Institute. All rights reserved.
           </p>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

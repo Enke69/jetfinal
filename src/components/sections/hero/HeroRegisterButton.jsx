@@ -1,9 +1,7 @@
 import Link from "next/link";
 import styles from "@/styles/sections/heroHeader.module.css";
 
-/**
- * Hover эффектгүй, зөвхөн shiny text хөдөлгөөнтэй CTA.
- */
+/** CTA — gradient animation + CSS hover (heroHeader.module.css). */
 export default function HeroRegisterButton({ href, label, className }) {
   return (
     <div className={styles.registerWrap}>

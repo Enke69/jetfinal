@@ -7,6 +7,8 @@
   padding-top: 160px;
   padding-bottom: 170px;
   isolation: isolate;
+  /* Section-ийг тусгаарлана — гадны reflow нэвтрэхгүй */
+  contain: layout style;
   /* #b2021d 55% дээр давуу — өмнө нь #320004-оос уусна, дараа нь гүн улаан руу */
   background: linear-gradient(45deg, #320004 0%, #b2021d 55%, #7a0612 100%);
   background-size: 100% 100%;
@@ -77,15 +79,13 @@
   height: 100%;
   max-width: none;
   object-fit: contain;
-  opacity: 0.34;
-  filter: blur(2.8px);
-  mix-blend-mode: soft-light;
+  opacity: 0.38;
   pointer-events: none;
+  /* filter/mix-blend-mode хасав — compositor layer давхарлахгүй */
 }
 
 .ballMotionSecond img {
-  opacity: 0.26;
-  filter: blur(2.8px) brightness(1.06);
+  opacity: 0.28;
 }
 
 @media (prefers-reduced-motion: reduce) {

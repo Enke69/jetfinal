@@ -1,0 +1,128 @@
+.outer {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--hero-topbar-h, 46px);
+  background: #585858;
+  border-bottom: 1px solid #4a4a4a;
+  padding-block: 0.45rem;
+  padding-inline: 0;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  row-gap: 0.5rem;
+}
+
+.left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.15rem;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.item:hover {
+  color: #fff;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Хэл солих — HeroLangSwitch */
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.langBtn,
+.langBtnActive {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  padding: 0.4rem 0.55rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.langBtn {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: transparent;
+}
+
+@media (hover: hover) {
+  .langBtn:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.langBtnActive {
+  color: #fff;
+  background-color: var(--app-red, #ed2631);
+}
+
+.langSep {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  user-select: none;
+  padding: 0 0.05rem;
+}
+
+@media (max-width: 575.98px) {
+  .left {
+    font-size: 0.75rem;
+    gap: 0.35rem 0.85rem;
+  }
+
+  .icon {
+    width: 13px;
+    height: 13px;
+  }
+}

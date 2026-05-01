@@ -5,7 +5,6 @@ import {
   GradientBandSection,
   HeroSection,
   StudentSuccessSection,
-  VisitCentreSection,
 } from "@/components/sections";
 import { heroContent } from "@/data/sections/hero";
 
@@ -17,7 +16,6 @@ export default function Home() {
       <AcceptedWorldwideSection />
       <FaqSection />
       <StudentSuccessSection />
-      <VisitCentreSection />
       <FooterSection />
     </main>
   );
