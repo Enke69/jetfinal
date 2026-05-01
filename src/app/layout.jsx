@@ -1,6 +1,7 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import BootstrapClient from "@/components/BootstrapClient";
+import LayoutShell from "@/components/layout/LayoutShell";
 import { cookies } from "next/headers";
 import { detectLocaleFromCookieStore } from "@/lib/i18n";
 import { getWebInfo } from "@/lib/webinfo";
@@ -52,7 +53,7 @@ export default async function RootLayout({ children }) {
     <html lang={locale}>
       <body className="min-vh-100 d-flex flex-column">
         <BootstrapClient />
-        {children}
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -11,8 +12,17 @@ import {
 } from "@/lib/scrollRevealMotion";
 import styles from "@/styles/sections/footer.module.css";
 
-const resourceLinks = ["Book IELTS", "About the Test", "Preparation", "Complaints"];
-const companyLinks = ["About Us", "Contact", "FAQ"];
+const resourceLinks = [
+  { label: "Book IELTS", href: "/book-ielts" },
+  { label: "About the Test", href: "/about-test" },
+  { label: "Preparation", href: "/preparation" },
+  { label: "Complaints", href: "https://ielts.org/legal/complaints-procedure", external: true },
+];
+const companyLinks = [
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/about#contact" },
+  { label: "FAQ", href: "/#faq" },
+];
 
 const SHORT_ABOUT =
   "Mongolia's official IELTS test centre. Trusted since 1995.";
@@ -44,11 +54,13 @@ export default function FooterSection() {
           <motion.div className={styles.linkCol} variants={itemReveal}>
             <h4 className={styles.colTitle}>Resources</h4>
             <ul className={styles.linkList}>
-              {resourceLinks.map((label) => (
+              {resourceLinks.map(({ label, href, external }) => (
                 <li key={label}>
-                  <a href="#" className={styles.link}>
-                    {label}
-                  </a>
+                  {external ? (
+                    <a href={href} className={styles.link} target="_blank" rel="noopener noreferrer">{label}</a>
+                  ) : (
+                    <Link href={href} className={styles.link}>{label}</Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -57,11 +69,9 @@ export default function FooterSection() {
           <motion.div className={styles.linkCol} variants={itemReveal}>
             <h4 className={styles.colTitle}>Company</h4>
             <ul className={styles.linkList}>
-              {companyLinks.map((label) => (
+              {companyLinks.map(({ label, href }) => (
                 <li key={label}>
-                  <a href="#" className={styles.link}>
-                    {label}
-                  </a>
+                  <Link href={href} className={styles.link}>{label}</Link>
                 </li>
               ))}
             </ul>
